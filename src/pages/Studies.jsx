@@ -1,3 +1,7 @@
+import { useEffect, useState } from 'react'
+
+import { buscarSessoes } from '../services/studyService'
+
 function Studies() {
   return (
     <main>

@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "materia": "React",
+    "descricao": "Estudo sobre componentes e hooks",
+    "duracao": 60,
+    "progresso": 80
+  },
+  {
+    "id": 2,
+    "materia": "JavaScript",
+    "descricao": "Revisão de Promises e async/await",
+    "duracao": 45,
+    "progresso": 50
+  },
+  {
+    "id": 3,
+    "materia": "CSS",
+    "descricao": "Estudo de Flexbox e Grid",
+    "duracao": 30,
+    "progresso": 100
+  }
+]
