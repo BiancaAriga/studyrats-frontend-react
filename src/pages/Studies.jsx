@@ -4,11 +4,13 @@ import StudyCard from '../components/StudyCard'
 import StatusMessage from '../components/StatusMessage'
 import SearchBar from '../components/SearchBar'
 import './Studies.css'
+import Button from '../components/Button'
 
 function Studies() {
   const [sessoes, setSessoes] = useState([])
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
+  
   const [busca, setBusca] = useState('')
   const [filtroProgresso, setFiltroProgresso] = useState('todas')
 
@@ -93,6 +95,16 @@ function Studies() {
           <option value="nao-iniciadas">Não iniciadas</option>
         </select>
       </div>
+
+      <Button
+        variant="secondary"
+        onClick={() => {
+          setBusca('')
+          setFiltroProgresso('todas')
+        }}
+      >
+        Limpar filtros
+      </Button>
 
       {sessoesFiltradas.length === 0 ? (
         <StatusMessage
