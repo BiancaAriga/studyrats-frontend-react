@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { buscarSessoes } from '../services/studyService'
 import StudyCard from '../components/StudyCard'
 import StatusMessage from '../components/StatusMessage'
+import SearchBar from '../components/SearchBar'
 import './Studies.css'
 
 function Studies() {
   const [sessoes, setSessoes] = useState([])
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
+  const [busca, setBusca] = useState('')
 
   useEffect(() => {
     async function carregarSessoes() {
@@ -49,19 +51,28 @@ function Studies() {
     )
   }
 
+  const sessoesFiltradas = sessoes.filter((sessao) =>
+    sessao.materia.toLowerCase().includes(busca.trim().toLowerCase())
+  )
+
 
   return (
     <main>
       <h1>Sessões de estudo</h1>
 
-      {sessoes.length === 0 ? (
+      <SearchBar
+        value={busca}
+        onChange={(event) => setBusca(event.target.value)}
+      />
+
+      {sessoesFiltradas.length === 0 ? (
         <StatusMessage
           type="empty"
-          message="Nenhuma sessão encontrada."
+          message="Nenhuma sessão encontrada para essa busca."
         />
       ) : (
         <div className="studies-grid">
-          {sessoes.map((sessao) => (
+          {sessoesFiltradas.map((sessao) => (
             <StudyCard key={sessao.id} sessao={sessao} />
           ))}
         </div>
