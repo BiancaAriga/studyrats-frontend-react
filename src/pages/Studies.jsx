@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { buscarSessoes } from '../services/studyService'
 import StudyCard from '../components/StudyCard'
 import StatusMessage from '../components/StatusMessage'
+import './Studies.css'
 
 function Studies() {
   const [sessoes, setSessoes] = useState([])
@@ -59,9 +60,11 @@ function Studies() {
           message="Nenhuma sessão encontrada."
         />
       ) : (
-        sessoes.map((sessao) => (
-          <StudyCard key={sessao.id} sessao={sessao} />
-        ))
+        <div className="studies-grid">
+          {sessoes.map((sessao) => (
+            <StudyCard key={sessao.id} sessao={sessao} />
+          ))}
+        </div>
       )}
     </main>
   )

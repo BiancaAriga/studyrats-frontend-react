@@ -1,3 +1,5 @@
+import './StatusMessage.css'
+
 function StatusMessage({ type, message }) {
   return (
     <p

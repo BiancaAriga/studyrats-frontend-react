@@ -1,0 +1,18 @@
+.status-message {
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.status-message--loading {
+  background-color: #f0f0f0;
+}
+
+.status-message--error {
+  background-color: #ffe5e5;
+  color: #b42318;
+}
+
+.status-message--empty {
+  background-color: #f0f0f0;
+  color: #555;
+}

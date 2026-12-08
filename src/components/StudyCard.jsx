@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
+import './StudyCard.css'
 
 function StudyCard({ sessao }) {
   return (
-    <article>
+    <article className="study-card">
       <h2>{sessao.materia}</h2>
       <p>{sessao.descricao}</p>
       <p>Duração: {sessao.duracao} minutos</p>

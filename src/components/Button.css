@@ -1,0 +1,28 @@
+.button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  background-color: #6c63ff;
+  color: white;
+}
+
+.button--secondary {
+  background-color: #e8e7ff;
+  color: #5148d8;
+}
