@@ -16,3 +16,25 @@
     grid-template-columns: 1fr;
   }
 }
+
+.progress-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.progress-filter label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.progress-filter select {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: white;
+  cursor: pointer;
+}

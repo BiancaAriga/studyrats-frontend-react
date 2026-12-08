@@ -10,6 +10,7 @@ function Studies() {
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
   const [busca, setBusca] = useState('')
+  const [filtroProgresso, setFiltroProgresso] = useState('todas')
 
   useEffect(() => {
     async function carregarSessoes() {
@@ -51,10 +52,21 @@ function Studies() {
     )
   }
 
-  const sessoesFiltradas = sessoes.filter((sessao) =>
-    sessao.materia.toLowerCase().includes(busca.trim().toLowerCase())
-  )
+  const sessoesFiltradas = sessoes.filter((sessao) => {
+    const correspondeBusca = sessao.materia
+      .toLowerCase()
+      .includes(busca.trim().toLowerCase())
 
+    const correspondeProgresso =
+      filtroProgresso === 'todas' ||
+      (filtroProgresso === 'concluidas' && sessao.progresso === 100) ||
+      (filtroProgresso === 'andamento' &&
+        sessao.progresso > 0 &&
+        sessao.progresso < 100) ||
+      (filtroProgresso === 'nao-iniciadas' && sessao.progresso === 0)
+
+    return correspondeBusca && correspondeProgresso
+  })
 
   return (
     <main>
@@ -64,6 +76,23 @@ function Studies() {
         value={busca}
         onChange={(event) => setBusca(event.target.value)}
       />
+
+      <div className="progress-filter">
+        <label htmlFor="progress-filter">
+          Filtrar por progresso
+        </label>
+
+        <select
+          id="progress-filter"
+          value={filtroProgresso}
+          onChange={(event) => setFiltroProgresso(event.target.value)}
+        >
+          <option value="todas">Todas as sessões</option>
+          <option value="andamento">Em andamento</option>
+          <option value="concluidas">Concluídas</option>
+          <option value="nao-iniciadas">Não iniciadas</option>
+        </select>
+      </div>
 
       {sessoesFiltradas.length === 0 ? (
         <StatusMessage
