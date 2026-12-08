@@ -5,6 +5,7 @@ import StatusMessage from '../components/StatusMessage'
 import SearchBar from '../components/SearchBar'
 import './Studies.css'
 import Button from '../components/Button'
+import StatCard from '../components/StatCard'
 
 function Studies() {
   const [sessoes, setSessoes] = useState([])
@@ -54,6 +55,20 @@ function Studies() {
     )
   }
 
+  const totalSessoes = sessoes.length
+
+  const sessoesConcluidas = sessoes.filter(
+    (sessao) => sessao.progresso === 100
+  ).length
+
+  const sessoesEmAndamento = sessoes.filter(
+    (sessao) => sessao.progresso > 0 && sessao.progresso < 100
+  ).length
+
+  const sessoesNaoIniciadas = sessoes.filter(
+    (sessao) => sessao.progresso === 0
+  ).length
+
   const sessoesFiltradas = sessoes.filter((sessao) => {
     const correspondeBusca = sessao.materia
       .toLowerCase()
@@ -73,6 +88,28 @@ function Studies() {
   return (
     <main>
       <h1>Sessões de estudo</h1>
+
+      <div className="studies-stats">
+        <StatCard
+          titulo="Total de sessões"
+          valor={totalSessoes}
+        />
+
+        <StatCard
+          titulo="Concluídas"
+          valor={sessoesConcluidas}
+        />
+
+        <StatCard
+          titulo="Em andamento"
+          valor={sessoesEmAndamento}
+        />
+
+        <StatCard
+          titulo="Não iniciadas"
+          valor={sessoesNaoIniciadas}
+        />
+      </div>
 
       <SearchBar
         value={busca}
