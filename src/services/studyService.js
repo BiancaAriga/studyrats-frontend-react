@@ -7,3 +7,17 @@ export async function buscarSessoes() {
 
   return response.json()
 }
+
+export async function buscarSessaoPorId(id) {
+  const sessoes = await buscarSessoes()
+
+  const sessaoEncontrada = sessoes.find(
+    (sessao) => sessao.id === Number(id)
+  )
+
+  if (!sessaoEncontrada) {
+    throw new Error('Sessão não encontrada')
+  }
+
+  return sessaoEncontrada
+}

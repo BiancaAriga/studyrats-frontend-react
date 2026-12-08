@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function StudyCard({ sessao }) {
   return (
     <article>
@@ -5,6 +7,10 @@ function StudyCard({ sessao }) {
       <p>{sessao.descricao}</p>
       <p>Duração: {sessao.duracao} minutos</p>
       <p>Progresso: {sessao.progresso}%</p>
+
+      <Link to={`/sessoes/${sessao.id}`}>
+        Ver detalhes
+      </Link>
     </article>
   )
 }
