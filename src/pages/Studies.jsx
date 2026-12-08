@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { buscarSessoes } from '../services/studyService'
 import StudyCard from '../components/StudyCard'
+import StatusMessage from '../components/StatusMessage'
 
 function Studies() {
   const [sessoes, setSessoes] = useState([])
@@ -22,11 +23,15 @@ function Studies() {
     carregarSessoes()
   }, [])
 
+  
   if (carregando) {
     return (
       <main>
         <h1>Sessões de estudo</h1>
-        <p>Carregando sessões...</p>
+        <StatusMessage
+          type="loading"
+          message="Carregando sessões..."
+        />
       </main>
     )
   }
@@ -35,17 +40,24 @@ function Studies() {
     return (
       <main>
         <h1>Sessões de estudo</h1>
-        <p>{erro}</p>
+        <StatusMessage
+          type="error"
+          message={erro}
+        />
       </main>
     )
   }
+
 
   return (
     <main>
       <h1>Sessões de estudo</h1>
 
       {sessoes.length === 0 ? (
-        <p>Nenhuma sessão encontrada.</p>
+        <StatusMessage
+          type="empty"
+          message="Nenhuma sessão encontrada."
+        />
       ) : (
         sessoes.map((sessao) => (
           <StudyCard key={sessao.id} sessao={sessao} />

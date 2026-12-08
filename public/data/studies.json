@@ -1,23 +1,143 @@
+
 [
   {
     "id": 1,
-    "materia": "React",
-    "descricao": "Estudo sobre componentes e hooks",
+    "materia": "JavaScript",
+    "descricao": "Fundamentos da linguagem, variáveis e tipos de dados.",
     "duracao": 60,
     "progresso": 80
   },
   {
     "id": 2,
-    "materia": "JavaScript",
-    "descricao": "Revisão de Promises e async/await",
-    "duracao": 45,
-    "progresso": 50
+    "materia": "React",
+    "descricao": "Componentes, props e composição.",
+    "duracao": 90,
+    "progresso": 45
   },
   {
     "id": 3,
-    "materia": "CSS",
-    "descricao": "Estudo de Flexbox e Grid",
-    "duracao": 30,
+    "materia": "HTML e CSS",
+    "descricao": "Estrutura semântica e estilização de páginas.",
+    "duracao": 45,
     "progresso": 100
+  },
+  {
+    "id": 4,
+    "materia": "JavaScript",
+    "descricao": "Promises, async/await e consumo de APIs.",
+    "duracao": 75,
+    "progresso": 30
+  },
+  {
+    "id": 5,
+    "materia": "React",
+    "descricao": "Hooks: useState e useEffect.",
+    "duracao": 60,
+    "progresso": 65
+  },
+  {
+    "id": 6,
+    "materia": "Banco de Dados",
+    "descricao": "Modelagem relacional e comandos SQL.",
+    "duracao": 90,
+    "progresso": 20
+  },
+  {
+    "id": 7,
+    "materia": "Python",
+    "descricao": "Estruturas condicionais e laços de repetição.",
+    "duracao": 50,
+    "progresso": 100
+  },
+  {
+    "id": 8,
+    "materia": "React",
+    "descricao": "React Router e navegação entre páginas.",
+    "duracao": 80,
+    "progresso": 15
+  },
+  {
+    "id": 9,
+    "materia": "Git e GitHub",
+    "descricao": "Branches, commits e resolução de conflitos.",
+    "duracao": 40,
+    "progresso": 90
+  },
+  {
+    "id": 10,
+    "materia": "JavaScript",
+    "descricao": "Manipulação do DOM e eventos.",
+    "duracao": 60,
+    "progresso": 55
+  },
+  {
+    "id": 11,
+    "materia": "React",
+    "descricao": "Renderização condicional e listas.",
+    "duracao": 70,
+    "progresso": 35
+  },
+  {
+    "id": 12,
+    "materia": "CSS",
+    "descricao": "Flexbox, Grid e responsividade.",
+    "duracao": 55,
+    "progresso": 100
+  },
+  {
+    "id": 13,
+    "materia": "Node.js",
+    "descricao": "Introdução ao ambiente Node.js e npm.",
+    "duracao": 90,
+    "progresso": 25
+  },
+  {
+    "id": 14,
+    "materia": "React",
+    "descricao": "Formulários controlados e eventos.",
+    "duracao": 65,
+    "progresso": 10
+  },
+  {
+    "id": 15,
+    "materia": "TypeScript",
+    "descricao": "Tipos básicos, interfaces e tipagem.",
+    "duracao": 75,
+    "progresso": 0
+  },
+  {
+    "id": 16,
+    "materia": "JavaScript",
+    "descricao": "Array methods: map, filter e reduce.",
+    "duracao": 50,
+    "progresso": 70
+  },
+  {
+    "id": 17,
+    "materia": "Acessibilidade",
+    "descricao": "HTML semântico e atributos ARIA.",
+    "duracao": 45,
+    "progresso": 40
+  },
+  {
+    "id": 18,
+    "materia": "React",
+    "descricao": "Componentização e reutilização de código.",
+    "duracao": 85,
+    "progresso": 60
+  },
+  {
+    "id": 19,
+    "materia": "Testes",
+    "descricao": "Introdução a testes automatizados no front-end.",
+    "duracao": 60,
+    "progresso": 5
+  },
+  {
+    "id": 20,
+    "materia": "Arquitetura Front-end",
+    "descricao": "Organização de pastas e separação de responsabilidades.",
+    "duracao": 90,
+    "progresso": 50
   }
 ]
