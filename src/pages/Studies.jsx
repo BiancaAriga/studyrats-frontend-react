@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
-import { buscarSessoes } from '../services/studyService'
+import {
+  buscarSessoes,
+  atualizarProgressoSessao
+} from '../services/studyService'
 import StudyCard from '../components/StudyCard'
 import StatusMessage from '../components/StatusMessage'
 import SearchBar from '../components/SearchBar'
@@ -14,6 +17,28 @@ function Studies() {
   
   const [busca, setBusca] = useState('')
   const [filtroProgresso, setFiltroProgresso] = useState('todas')
+
+  const [mensagemSucesso, setMensagemSucesso] = useState('')
+  const [erroAcao, setErroAcao] = useState('')
+
+  async function handleConcluirSessao(id) {
+    try {
+      setMensagemSucesso('')
+      setErroAcao('')
+
+      const sessaoAtualizada = await atualizarProgressoSessao(id, 100)
+
+      setSessoes((sessoesAtuais) =>
+        sessoesAtuais.map((sessao) =>
+          sessao.id === id ? sessaoAtualizada : sessao
+        )
+      )
+
+      setMensagemSucesso('Sessão concluída com sucesso!')
+    } catch (error) {
+      setErroAcao(error.message)
+    }
+  }
 
   useEffect(() => {
     async function carregarSessoes() {
@@ -88,6 +113,13 @@ function Studies() {
   return (
     <main>
       <h1>Sessões de estudo</h1>
+      {erroAcao && (
+        <StatusMessage type="error" message={erroAcao} />
+      )}
+
+      {mensagemSucesso && (
+        <StatusMessage type="success" message={mensagemSucesso} />
+      )}
 
       <div className="studies-stats">
         <StatCard
@@ -151,7 +183,11 @@ function Studies() {
       ) : (
         <div className="studies-grid">
           {sessoesFiltradas.map((sessao) => (
-            <StudyCard key={sessao.id} sessao={sessao} />
+            <StudyCard
+              key={sessao.id}
+              sessao={sessao}
+              onConcluir={handleConcluirSessao}
+            />
           ))}
         </div>
       )}

@@ -16,3 +16,8 @@
   background-color: #f0f0f0;
   color: #555;
 }
+
+.status-message--success {
+  background-color: #dcfce7;
+  color: #166534;
+}

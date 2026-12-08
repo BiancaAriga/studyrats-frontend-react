@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import './StudyCard.css'
+import Button from './Button'
 
-function StudyCard({ sessao }) {
+function StudyCard({ sessao, onConcluir }) {
   let status = ''
 
   if (sessao.progresso === 100) {
@@ -39,6 +40,12 @@ function StudyCard({ sessao }) {
           aria-label={`Progresso em ${sessao.materia}`}
         />
       </div>
+
+      {sessao.progresso < 100 && (
+        <Button onClick={() => onConcluir(sessao.id)}>
+          Marcar como concluída
+        </Button>
+      )}
 
       <Link to={`/sessoes/${sessao.id}`}>
         Ver detalhes
