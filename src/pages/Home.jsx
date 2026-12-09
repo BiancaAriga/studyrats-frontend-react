@@ -1,8 +1,77 @@
+import { useEffect, useState } from 'react'
+
+import StatusMessage from '../components/StatusMessage'
+import StatCard from '../components/StatCard'
+
+import { buscarSessoes } from '../services/studyService'
+import useStudyStats from '../hooks/useStudyStats'
+
 function Home() {
+  const [sessoes, setSessoes] = useState([])
+  const [carregando, setCarregando] = useState(true)
+  const [erro, setErro] = useState('')
+
+  const {
+    totalSessoes,
+    sessoesConcluidas,
+    sessoesEmAndamento,
+    sessoesNaoIniciadas,
+    progressoGeral
+  } = useStudyStats(sessoes)
+
+  useEffect(() => {
+    async function carregarSessoes() {
+      try {
+        const dados = await buscarSessoes()
+        setSessoes(dados)
+      } catch (error) {
+        setErro(error.message)
+      } finally {
+        setCarregando(false)
+      }
+    }
+
+    carregarSessoes()
+  }, [])
+
+  if (carregando) {
+    return (
+      <main>
+        <h1>StudyRats</h1>
+        <StatusMessage
+          type="loading"
+          message="Carregando seu resumo..."
+        />
+      </main>
+    )
+  }
+
+  if (erro) {
+    return (
+      <main>
+        <h1>StudyRats</h1>
+        <StatusMessage type="error" message={erro} />
+      </main>
+    )
+  }
+
   return (
     <main>
       <h1>StudyRats</h1>
       <p>Organize seus estudos e acompanhe seu progresso.</p>
+
+      <div className="home-stats">
+        <StatCard titulo="Total de sessões" valor={totalSessoes} />
+        <StatCard titulo="Concluídas" valor={sessoesConcluidas} />
+        <StatCard titulo="Em andamento" valor={sessoesEmAndamento} />
+        <StatCard titulo="Não iniciadas" valor={sessoesNaoIniciadas} />
+      </div>
+
+      <section>
+        <h2>Progresso geral</h2>
+        <p>{progressoGeral}%</p>
+        <progress value={progressoGeral} max="100" />
+      </section>
     </main>
   )
 }

@@ -7,6 +7,7 @@ import StatusMessage from '../components/StatusMessage'
 import StudyCard from '../components/StudyCard'
 
 import useStudyProgress from '../hooks/useStudyProgress'
+import useStudyStats from '../hooks/useStudyStats'
 import { buscarSessoes } from '../services/studyService'
 
 import './Studies.css'
@@ -25,6 +26,13 @@ function Studies() {
     mensagemSucesso,
     sessaoEmAtualizacao
   } = useStudyProgress()
+
+  const {
+    totalSessoes,
+    sessoesConcluidas,
+    sessoesEmAndamento,
+    sessoesNaoIniciadas
+  } = useStudyStats(sessoes)
 
   useEffect(() => {
     async function carregarSessoes() {
@@ -78,20 +86,6 @@ function Studies() {
       </main>
     )
   }
-
-  const totalSessoes = sessoes.length
-
-  const sessoesConcluidas = sessoes.filter(
-    (sessao) => sessao.progresso === 100
-  ).length
-
-  const sessoesEmAndamento = sessoes.filter(
-    (sessao) => sessao.progresso > 0 && sessao.progresso < 100
-  ).length
-
-  const sessoesNaoIniciadas = sessoes.filter(
-    (sessao) => sessao.progresso === 0
-  ).length
 
   const sessoesFiltradas = sessoes.filter((sessao) => {
     const correspondeBusca = sessao.materia
