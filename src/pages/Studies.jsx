@@ -9,6 +9,7 @@ import SearchBar from '../components/SearchBar'
 import './Studies.css'
 import Button from '../components/Button'
 import StatCard from '../components/StatCard'
+import useStudyProgress from '../hooks/useStudyProgress'
 
 function Studies() {
   const [sessoes, setSessoes] = useState([])
@@ -18,27 +19,12 @@ function Studies() {
   const [busca, setBusca] = useState('')
   const [filtroProgresso, setFiltroProgresso] = useState('todas')
 
-  const [mensagemSucesso, setMensagemSucesso] = useState('')
-  const [erroAcao, setErroAcao] = useState('')
-
-  async function handleConcluirSessao(id) {
-    try {
-      setMensagemSucesso('')
-      setErroAcao('')
-
-      const sessaoAtualizada = await atualizarProgressoSessao(id, 100)
-
-      setSessoes((sessoesAtuais) =>
-        sessoesAtuais.map((sessao) =>
-          sessao.id === id ? sessaoAtualizada : sessao
-        )
-      )
-
-      setMensagemSucesso('Sessão concluída com sucesso!')
-    } catch (error) {
-      setErroAcao(error.message)
-    }
-  }
+  const {
+    concluirSessao,
+    erroAcao,
+    mensagemSucesso,
+    sessaoEmAtualizacao
+  } = useStudyProgress()
 
   useEffect(() => {
     async function carregarSessoes() {
@@ -55,6 +41,19 @@ function Studies() {
     carregarSessoes()
   }, [])
 
+  async function handleConcluirSessao(id) {
+    const sessaoAtualizada = await concluirSessao(id)
+
+    if (sessaoAtualizada) {
+      setSessoes((sessoesAtuais) =>
+        sessoesAtuais.map((sessao) =>
+          sessao.id === sessaoAtualizada.id
+            ? sessaoAtualizada
+            : sessao
+        )
+      )
+    }
+  }
   
   if (carregando) {
     return (
@@ -187,6 +186,7 @@ function Studies() {
               key={sessao.id}
               sessao={sessao}
               onConcluir={handleConcluirSessao}
+              sessaoEmAtualizacao={sessaoEmAtualizacao}
             />
           ))}
         </div>

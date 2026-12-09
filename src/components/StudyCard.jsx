@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import './StudyCard.css'
 import Button from './Button'
 
-function StudyCard({ sessao, onConcluir }) {
+function StudyCard({ sessao, onConcluir, sessaoEmAtualizacao }) {
   let status = ''
 
   if (sessao.progresso === 100) {
@@ -12,6 +12,8 @@ function StudyCard({ sessao, onConcluir }) {
   } else {
     status = 'Em andamento'
   }
+
+  const concluindo = sessaoEmAtualizacao === sessao.id
 
   return (
     <article className="study-card">
@@ -42,9 +44,12 @@ function StudyCard({ sessao, onConcluir }) {
       </div>
 
       {sessao.progresso < 100 && (
-        <Button onClick={() => onConcluir(sessao.id)}>
-          Marcar como concluída
-        </Button>
+        <button
+          onClick={() => onConcluir(sessao.id)}
+          disabled={concluindo}
+        >
+          {concluindo ? 'Concluindo...' : 'Marcar como concluída'}
+        </button>
       )}
 
       <Link to={`/sessoes/${sessao.id}`}>
