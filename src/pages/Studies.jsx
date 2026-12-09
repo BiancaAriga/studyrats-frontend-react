@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
-import {
-  buscarSessoes,
-  atualizarProgressoSessao
-} from '../services/studyService'
-import StudyCard from '../components/StudyCard'
-import StatusMessage from '../components/StatusMessage'
-import SearchBar from '../components/SearchBar'
-import './Studies.css'
+
 import Button from '../components/Button'
+import SearchBar from '../components/SearchBar'
 import StatCard from '../components/StatCard'
+import StatusMessage from '../components/StatusMessage'
+import StudyCard from '../components/StudyCard'
+
 import useStudyProgress from '../hooks/useStudyProgress'
+import { buscarSessoes } from '../services/studyService'
+
+import './Studies.css'
 
 function Studies() {
   const [sessoes, setSessoes] = useState([])

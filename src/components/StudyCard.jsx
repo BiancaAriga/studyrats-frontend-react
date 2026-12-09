@@ -44,12 +44,12 @@ function StudyCard({ sessao, onConcluir, sessaoEmAtualizacao }) {
       </div>
 
       {sessao.progresso < 100 && (
-        <button
+        <Button
           onClick={() => onConcluir(sessao.id)}
           disabled={concluindo}
         >
           {concluindo ? 'Concluindo...' : 'Marcar como concluída'}
-        </button>
+        </Button>
       )}
 
       <Link to={`/sessoes/${sessao.id}`}>

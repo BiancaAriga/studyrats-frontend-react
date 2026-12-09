@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import useStudyProgress from '../hooks/useStudyProgress'
 
+import Button from '../components/Button'
+import StatusMessage from '../components/StatusMessage'
+
+import useStudyProgress from '../hooks/useStudyProgress'
 import { buscarSessaoPorId } from '../services/studyService'
 
 function StudyDetails() {
@@ -20,6 +23,10 @@ function StudyDetails() {
 
   useEffect(() => {
     async function carregarSessao() {
+      setCarregando(true)
+      setErro('')
+      setSessao(null)
+
       try {
         const dados = await buscarSessaoPorId(id)
         setSessao(dados)
@@ -44,7 +51,10 @@ function StudyDetails() {
   if (carregando) {
     return (
       <main>
-        <p>Carregando sessão...</p>
+        <StatusMessage
+          type="loading"
+          message="Carregando sessão..."
+        />
       </main>
     )
   }
@@ -53,7 +63,7 @@ function StudyDetails() {
     return (
       <main>
         <h1>Ops!</h1>
-        <p>{erro}</p>
+        <StatusMessage type="error" message={erro} />
 
         <Link to="/sessoes">
           Voltar para sessões
@@ -71,22 +81,22 @@ function StudyDetails() {
       <p>Progresso: {sessao.progresso}%</p>
 
       {erroAcao && (
-        <p role="alert">{erroAcao}</p>
+        <StatusMessage type="error" message={erroAcao} />
       )}
 
       {mensagemSucesso && (
-        <p role="status">{mensagemSucesso}</p>
+        <StatusMessage type="success" message={mensagemSucesso} />
       )}
 
       {sessao.progresso < 100 && (
-        <button
+        <Button
           onClick={handleConcluirSessao}
           disabled={sessaoEmAtualizacao === sessao.id}
         >
           {sessaoEmAtualizacao === sessao.id
             ? 'Concluindo...'
             : 'Marcar como concluída'}
-        </button>
+        </Button>
       )}
 
       <Link to="/sessoes">
