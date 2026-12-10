@@ -7,6 +7,8 @@ import ProgressBar from '../components/ProgressBar'
 import { buscarSessoes } from '../services/studyService'
 import useStudyStats from '../hooks/useStudyStats'
 
+import './Home.css'
+
 function Home() {
   const [sessoes, setSessoes] = useState([])
   const [carregando, setCarregando] = useState(true)
@@ -58,24 +60,26 @@ function Home() {
 
   return (
     <main>
-      <h1>StudyRats</h1>
-      <p>Organize seus estudos e acompanhe seu progresso.</p>
+      <div className="container">
+        <h1>Olá, vamos estudar?</h1>
+        <p>Organize seus estudos e acompanhe seu progresso.</p>
 
-      <div className="home-stats">
-        <StatCard titulo="Total de sessões" valor={totalSessoes} />
-        <StatCard titulo="Concluídas" valor={sessoesConcluidas} />
-        <StatCard titulo="Em andamento" valor={sessoesEmAndamento} />
-        <StatCard titulo="Não iniciadas" valor={sessoesNaoIniciadas} />
+        <div className="home-stats">
+          <StatCard titulo="Total de sessões" valor={totalSessoes} />
+          <StatCard titulo="Concluídas" valor={sessoesConcluidas} />
+          <StatCard titulo="Em andamento" valor={sessoesEmAndamento} />
+          <StatCard titulo="Não iniciadas" valor={sessoesNaoIniciadas} />
+        </div>
+
+        <section>
+          <h2>Progresso geral</h2>
+
+          <ProgressBar
+            value={progressoGeral}
+            label="Progresso geral"
+          />
+        </section>
       </div>
-
-      <section>
-        <h2>Progresso geral</h2>
-
-        <ProgressBar
-          value={progressoGeral}
-          label="Progresso geral"
-        />
-      </section>
     </main>
   )
 }

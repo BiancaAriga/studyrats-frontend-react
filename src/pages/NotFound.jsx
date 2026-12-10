@@ -11,15 +11,17 @@ function NotFound() {
 
   return (
     <main>
-      <h1>404</h1>
+      <div className="container">
+        <h1>404</h1>
 
-      <p>
-        Página não encontrada.
-      </p>
+        <p>
+          Página não encontrada.
+        </p>
 
-      <Button onClick={voltarInicio}>
-        Voltar ao início
-      </Button>
+        <Button onClick={voltarInicio}>
+          Voltar ao início
+        </Button>
+      </div>
     </main>
   )
 }

@@ -105,86 +105,88 @@ function Studies() {
 
   return (
     <main>
-      <h1>Sessões de estudo</h1>
-      {erroAcao && (
-        <StatusMessage type="error" message={erroAcao} />
-      )}
+      <div className="container">
+        <h1>Sessões de estudo</h1>
+        {erroAcao && (
+          <StatusMessage type="error" message={erroAcao} />
+        )}
 
-      {mensagemSucesso && (
-        <StatusMessage type="success" message={mensagemSucesso} />
-      )}
+        {mensagemSucesso && (
+          <StatusMessage type="success" message={mensagemSucesso} />
+        )}
 
-      <div className="studies-stats">
-        <StatCard
-          titulo="Total de sessões"
-          valor={totalSessoes}
-        />
+        <div className="studies-stats">
+          <StatCard
+            titulo="Total de sessões"
+            valor={totalSessoes}
+          />
 
-        <StatCard
-          titulo="Concluídas"
-          valor={sessoesConcluidas}
-        />
+          <StatCard
+            titulo="Concluídas"
+            valor={sessoesConcluidas}
+          />
 
-        <StatCard
-          titulo="Em andamento"
-          valor={sessoesEmAndamento}
-        />
+          <StatCard
+            titulo="Em andamento"
+            valor={sessoesEmAndamento}
+          />
 
-        <StatCard
-          titulo="Não iniciadas"
-          valor={sessoesNaoIniciadas}
-        />
-      </div>
-
-      <SearchBar
-        value={busca}
-        onChange={(event) => setBusca(event.target.value)}
-      />
-
-      <div className="progress-filter">
-        <label htmlFor="progress-filter">
-          Filtrar por progresso
-        </label>
-
-        <select
-          id="progress-filter"
-          value={filtroProgresso}
-          onChange={(event) => setFiltroProgresso(event.target.value)}
-        >
-          <option value="todas">Todas as sessões</option>
-          <option value="andamento">Em andamento</option>
-          <option value="concluidas">Concluídas</option>
-          <option value="nao-iniciadas">Não iniciadas</option>
-        </select>
-      </div>
-
-      <Button
-        variant="secondary"
-        onClick={() => {
-          setBusca('')
-          setFiltroProgresso('todas')
-        }}
-      >
-        Limpar filtros
-      </Button>
-
-      {sessoesFiltradas.length === 0 ? (
-        <StatusMessage
-          type="empty"
-          message="Nenhuma sessão encontrada para essa busca."
-        />
-      ) : (
-        <div className="studies-grid">
-          {sessoesFiltradas.map((sessao) => (
-            <StudyCard
-              key={sessao.id}
-              sessao={sessao}
-              onConcluir={handleConcluirSessao}
-              sessaoEmAtualizacao={sessaoEmAtualizacao}
-            />
-          ))}
+          <StatCard
+            titulo="Não iniciadas"
+            valor={sessoesNaoIniciadas}
+          />
         </div>
-      )}
+
+        <SearchBar
+          value={busca}
+          onChange={(event) => setBusca(event.target.value)}
+        />
+
+        <div className="progress-filter">
+          <label htmlFor="progress-filter">
+            Filtrar por progresso
+          </label>
+
+          <select
+            id="progress-filter"
+            value={filtroProgresso}
+            onChange={(event) => setFiltroProgresso(event.target.value)}
+          >
+            <option value="todas">Todas as sessões</option>
+            <option value="andamento">Em andamento</option>
+            <option value="concluidas">Concluídas</option>
+            <option value="nao-iniciadas">Não iniciadas</option>
+          </select>
+        </div>
+
+        <Button
+          variant="secondary"
+          onClick={() => {
+            setBusca('')
+            setFiltroProgresso('todas')
+          }}
+        >
+          Limpar filtros
+        </Button>
+
+        {sessoesFiltradas.length === 0 ? (
+          <StatusMessage
+            type="empty"
+            message="Nenhuma sessão encontrada para essa busca."
+          />
+        ) : (
+          <div className="studies-grid">
+            {sessoesFiltradas.map((sessao) => (
+              <StudyCard
+                key={sessao.id}
+                sessao={sessao}
+                onConcluir={handleConcluirSessao}
+                sessaoEmAtualizacao={sessaoEmAtualizacao}
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </main>
   )
 }

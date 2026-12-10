@@ -1,10 +1,14 @@
+
 .header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header__content {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 32px;
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--border-color);
+  min-height: 72px;
 }
 
 .header__brand {
@@ -47,11 +51,6 @@ nav a.ativo {
 }
 
 @media (max-width: 600px) {
-  .header {
-    padding: 16px;
-    gap: 12px;
-  }
-
   .header__brand {
     font-size: 1.1rem;
   }

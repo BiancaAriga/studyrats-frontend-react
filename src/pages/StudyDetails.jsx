@@ -78,41 +78,43 @@ function StudyDetails() {
 
   return (
     <main>
-      <h1>{sessao.materia}</h1>
+      <div className="container">
+        <h1>{sessao.materia}</h1>
 
-      <p>{sessao.descricao}</p>
+        <p>{sessao.descricao}</p>
 
-      <p>Duração: {sessao.duracao} minutos</p>
+        <p>Duração: {sessao.duracao} minutos</p>
 
-      <p>Status: {status}</p>
+        <p>Status: {status}</p>
 
-      <ProgressBar
-        value={sessao.progresso}
-        label={`Progresso em ${sessao.materia}`}
-      />
+        <ProgressBar
+          value={sessao.progresso}
+          label={`Progresso em ${sessao.materia}`}
+        />
 
-      {erroAcao && (
-        <StatusMessage type="error" message={erroAcao} />
-      )}
+        {erroAcao && (
+          <StatusMessage type="error" message={erroAcao} />
+        )}
 
-      {mensagemSucesso && (
-        <StatusMessage type="success" message={mensagemSucesso} />
-      )}
+        {mensagemSucesso && (
+          <StatusMessage type="success" message={mensagemSucesso} />
+        )}
 
-      {sessao.progresso < 100 && (
-        <Button
-          onClick={handleConcluirSessao}
-          disabled={sessaoEmAtualizacao === sessao.id}
-        >
-          {sessaoEmAtualizacao === sessao.id
-            ? 'Concluindo...'
-            : 'Marcar como concluída'}
-        </Button>
-      )}
+        {sessao.progresso < 100 && (
+          <Button
+            onClick={handleConcluirSessao}
+            disabled={sessaoEmAtualizacao === sessao.id}
+          >
+            {sessaoEmAtualizacao === sessao.id
+              ? 'Concluindo...'
+              : 'Marcar como concluída'}
+          </Button>
+        )}
 
-      <Link to="/sessoes">
-        Voltar para sessões
-      </Link>
+        <Link to="/sessoes">
+          Voltar para sessões
+        </Link>
+      </div>
     </main>
   )
 }

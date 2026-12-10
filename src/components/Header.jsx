@@ -6,26 +6,28 @@ function Header() {
 
   return (
     <header className="header">
-      <Link to="/" className="header__brand">
-        <span className="header__icon">🧠</span>
-        <span>StudyRats</span>
-      </Link>
-
-      <nav>
-        <Link
-          to="/"
-          className={location.pathname === '/' ? 'ativo' : ''}
-        >
-          Início
+      <div className="container header__content">
+        <Link to="/" className="header__brand">
+          <span className="header__icon">🧠</span>
+          <span>StudyRats</span>
         </Link>
 
-        <Link
-          to="/sessoes"
-          className={location.pathname.startsWith('/sessoes') ? 'ativo' : ''}
-        >
-          Sessões
-        </Link>
-      </nav>
+        <nav>
+          <Link
+            to="/"
+            className={location.pathname === '/' ? 'ativo' : ''}
+          >
+            Início
+          </Link>
+
+          <Link
+            to="/sessoes"
+            className={location.pathname.startsWith('/sessoes') ? 'ativo' : ''}
+          >
+            Sessões
+          </Link>
+        </nav>
+      </div>
     </header>
   )
 }
