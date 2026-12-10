@@ -1,3 +1,41 @@
+:root {
+  /* Cores principais */
+  --primary: #7C3AED;
+  --primary-subtle: color-mix(in srgb, var(--primary) 20%, transparent);
+  --secondary: #2A243F;
+
+  /* Estados */
+  --success: #10B981;
+  --info: #0EA5E9;
+  --warning: #F97316;
+  --danger: #EC4899;
+
+  /* Textos */
+  --text-color: #FFFFFF;
+  --text-muted: #8B8A9D;
+
+  /* Fundos */
+  --body-bg: #0F0C16;
+  --surface: #1A1625;
+  --surface-raised: #211B30;
+
+  /* Bordas */
+  --border-color: #352D49;
+
+  /* Cores de destaque */
+  --gold: #F59E0B;
+  --gold-subtle: color-mix(in srgb, var(--gold) 15%, transparent);
+
+  --silver: #9CA3AF;
+  --silver-subtle: color-mix(in srgb, var(--silver) 15%, transparent);
+
+  --bronze: #B45309;
+  --bronze-subtle: color-mix(in srgb, var(--bronze) 15%, transparent);
+
+  /* Formatos */
+  --border-radius: 1rem;
+  --border-radius-pill: 50rem;
+}
 
 * {
   box-sizing: border-box;
@@ -7,7 +45,8 @@
 
 body {
   font-family: Arial, sans-serif;
-  color: #252525;
+  color: var(--text-color);
+  background-color: var(--body-bg);
 }
 
 button,

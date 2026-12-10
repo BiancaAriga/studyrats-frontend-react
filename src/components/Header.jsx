@@ -5,15 +5,24 @@ function Header() {
   const location = useLocation()
 
   return (
-    <header>
+    <header className="header">
+      <Link to="/" className="header__brand">
+        <span className="header__icon">🧠</span>
+        <span>StudyRats</span>
+      </Link>
+
       <nav>
-        <Link to="/"
-          className={location.pathname === '/' ? 'ativo' : ''}>
-            Início
+        <Link
+          to="/"
+          className={location.pathname === '/' ? 'ativo' : ''}
+        >
+          Início
         </Link>
 
-        <Link to="/sessoes"
-          className={location.pathname.startsWith('/sessoes') ? 'ativo' : ''}>
+        <Link
+          to="/sessoes"
+          className={location.pathname.startsWith('/sessoes') ? 'ativo' : ''}
+        >
           Sessões
         </Link>
       </nav>
