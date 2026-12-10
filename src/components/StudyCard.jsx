@@ -1,17 +1,11 @@
 import { Link } from 'react-router-dom'
 import './StudyCard.css'
+import ProgressBar from './ProgressBar'
 import Button from './Button'
+import { obterStatusSessao } from '../utils/studyUtils'
 
 function StudyCard({ sessao, onConcluir, sessaoEmAtualizacao }) {
-  let status = ''
-
-  if (sessao.progresso === 100) {
-    status = 'Concluída'
-  } else if (sessao.progresso === 0) {
-    status = 'Não iniciada'
-  } else {
-    status = 'Em andamento'
-  }
+  const status = obterStatusSessao(sessao.progresso)
 
   const concluindo = sessaoEmAtualizacao === sessao.id
 
@@ -29,19 +23,10 @@ function StudyCard({ sessao, onConcluir, sessaoEmAtualizacao }) {
       <p>{sessao.descricao}</p>
       <p>Duração: {sessao.duracao} minutos</p>
 
-      <div className="study-card__progress">
-        <div className="study-card__progress-header">
-          <span>Progresso</span>
-          <strong>{sessao.progresso}%</strong>
-        </div>
-
-        <progress
-          className="study-card__progress-bar"
-          value={sessao.progresso}
-          max="100"
-          aria-label={`Progresso em ${sessao.materia}`}
-        />
-      </div>
+      <ProgressBar
+        value={sessao.progresso}
+        label={`Progresso em ${sessao.materia}`}
+      />
 
       {sessao.progresso < 100 && (
         <Button

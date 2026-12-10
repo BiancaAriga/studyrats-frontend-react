@@ -3,9 +3,11 @@ import { useParams, Link } from 'react-router-dom'
 
 import Button from '../components/Button'
 import StatusMessage from '../components/StatusMessage'
+import ProgressBar from '../components/ProgressBar'
 
 import useStudyProgress from '../hooks/useStudyProgress'
 import { buscarSessaoPorId } from '../services/studyService'
+import { obterStatusSessao } from '../utils/studyUtils'
 
 function StudyDetails() {
   const { id } = useParams()
@@ -71,14 +73,23 @@ function StudyDetails() {
       </main>
     )
   }
+  
+  const status = obterStatusSessao(sessao.progresso)
 
   return (
     <main>
       <h1>{sessao.materia}</h1>
 
       <p>{sessao.descricao}</p>
+
       <p>Duração: {sessao.duracao} minutos</p>
-      <p>Progresso: {sessao.progresso}%</p>
+
+      <p>Status: {status}</p>
+
+      <ProgressBar
+        value={sessao.progresso}
+        label={`Progresso em ${sessao.materia}`}
+      />
 
       {erroAcao && (
         <StatusMessage type="error" message={erroAcao} />

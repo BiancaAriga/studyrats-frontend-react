@@ -11,42 +11,6 @@
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
 }
 
-.study-card__progress {
-  margin-top: 16px;
-}
-
-.study-card__progress-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
-  font-size: 14px;
-}
-
-.study-card__progress-bar {
-  width: 100%;
-  height: 10px;
-  border: none;
-  border-radius: 999px;
-  overflow: hidden;
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.study-card__progress-bar::-webkit-progress-bar {
-  background-color: #eee;
-  border-radius: 999px;
-}
-
-.study-card__progress-bar::-webkit-progress-value {
-  background-color: #6c63ff;
-  border-radius: 999px;
-}
-
-.study-card__progress-bar::-moz-progress-bar {
-  background-color: #6c63ff;
-  border-radius: 999px;
-}
-
 .study-card__status {
   display: inline-block;
   padding: 5px 10px;

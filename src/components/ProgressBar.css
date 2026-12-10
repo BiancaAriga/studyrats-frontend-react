@@ -1,0 +1,41 @@
+.progress-bar {
+  width: 100%;
+}
+
+.progress-bar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.progress-bar__header strong {
+  font-size: 0.9rem;
+}
+
+.progress-bar__track {
+  display: block;
+  width: 100%;
+  height: 10px;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.progress-bar__track::-webkit-progress-bar {
+  background-color: #e5e7eb;
+  border-radius: 999px;
+}
+
+.progress-bar__track::-webkit-progress-value {
+  background-color: #6366f1;
+  border-radius: 999px;
+}
+
+.progress-bar__track::-moz-progress-bar {
+  background-color: #6366f1;
+  border-radius: 999px;
+}

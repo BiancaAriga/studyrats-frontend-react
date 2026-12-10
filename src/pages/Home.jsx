@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import StatusMessage from '../components/StatusMessage'
 import StatCard from '../components/StatCard'
+import ProgressBar from '../components/ProgressBar'
 
 import { buscarSessoes } from '../services/studyService'
 import useStudyStats from '../hooks/useStudyStats'
@@ -69,8 +70,11 @@ function Home() {
 
       <section>
         <h2>Progresso geral</h2>
-        <p>{progressoGeral}%</p>
-        <progress value={progressoGeral} max="100" />
+
+        <ProgressBar
+          value={progressoGeral}
+          label="Progresso geral"
+        />
       </section>
     </main>
   )
