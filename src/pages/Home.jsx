@@ -61,22 +61,24 @@ function Home() {
   return (
     <main>
       <div className="container">
-        <h1>Olá, vamos estudar?</h1>
-        <p>Organize seus estudos e acompanhe seu progresso.</p>
+        <section className="home__welcome">
+          <h1>Olá, vamos estudar?</h1>
+          <p>Organize seus estudos e acompanhe seu progresso.</p>
+        </section>
 
-        <div className="home-stats">
+        <section className="home-stats">
           <StatCard titulo="Total de sessões" valor={totalSessoes} />
           <StatCard titulo="Concluídas" valor={sessoesConcluidas} />
           <StatCard titulo="Em andamento" valor={sessoesEmAndamento} />
           <StatCard titulo="Não iniciadas" valor={sessoesNaoIniciadas} />
-        </div>
+        </section>
 
-        <section>
+        <section className="home__progress">
           <h2>Progresso geral</h2>
 
           <ProgressBar
             value={progressoGeral}
-            label="Progresso geral"
+            label="Sua evolução nos estudos"
           />
         </section>
       </div>

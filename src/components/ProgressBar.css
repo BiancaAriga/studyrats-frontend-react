@@ -1,3 +1,4 @@
+
 .progress-bar {
   width: 100%;
 }
@@ -7,35 +8,43 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.progress-bar__header span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
 }
 
 .progress-bar__header strong {
-  font-size: 0.9rem;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .progress-bar__track {
   display: block;
   width: 100%;
-  height: 10px;
+  height: 15px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   overflow: hidden;
   appearance: none;
   -webkit-appearance: none;
 }
 
 .progress-bar__track::-webkit-progress-bar {
-  background-color: #e5e7eb;
-  border-radius: 999px;
+  background-color: var(--secondary);
+  border-radius: var(--border-radius-pill);
 }
 
 .progress-bar__track::-webkit-progress-value {
-  background-color: #6366f1;
-  border-radius: 999px;
+  background-color: var(--primary);
+  border-radius: var(--border-radius-pill);
+  transition: width 0.4s ease;
 }
 
 .progress-bar__track::-moz-progress-bar {
-  background-color: #6366f1;
-  border-radius: 999px;
+  background-color: var(--primary);
+  border-radius: var(--border-radius-pill);
 }

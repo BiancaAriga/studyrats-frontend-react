@@ -1,8 +1,38 @@
+
+.home__welcome {
+  margin-bottom: 32px;
+}
+
+.home__welcome h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 8px;
+}
+
+.home__welcome p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
 .home-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 24px;
+}
+
+.home__progress {
+  margin-top: 32px;
+  padding: 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.home__progress h2 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: var(--text-color);
 }
 
 @media (max-width: 900px) {
@@ -14,5 +44,9 @@
 @media (max-width: 500px) {
   .home-stats {
     grid-template-columns: 1fr;
+  }
+
+  .home__welcome h1 {
+    font-size: 1.6rem;
   }
 }
